@@ -4,6 +4,7 @@
 1. [Obedient Cat](#obedient_cat)
 2. [Python Wrangling](#python_wrangling)
 3. [Wave a flag](#wave_a_flag)
+4. [Nice netcat](#nice_netcat)
 
 
 
@@ -107,4 +108,34 @@ strings warm | grep pico
 ## flag
 ```
 picoCTF{b1scu1ts_4nd_gr4vy_f0668f62}
+```
+
+# <a name="nice_netcat"></a> Nice netcat...
+Author : Syreal
+
+### Description
+There is a nice program that you can talk to by using this command in a shell:
+`$ nc mercury.picoctf.net 21135`, but it doesn't speak English...
+
+## Approach
+In bash
+```bash
+nc mercury.picoctf.net 21135 -o numbers.txt
+```
+
+In python
+```python
+with open("numbers.txt") as file:
+    a = file.readlines()
+flag = "".join([ chr(int(x.strip(),10)) for x in a ]).strip()
+print(flag)
+```
+
+## what i learned
+1. Using netcat
+2. Ascii characters
+
+## flag
+```
+picoCTF{g00d_k1tty!_n1c3_k1tty!_afd5fda4}
 ```
