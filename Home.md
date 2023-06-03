@@ -5,7 +5,7 @@
 2. [Python Wrangling](#python_wrangling)
 3. [Wave a flag](#wave_a_flag)
 4. [Nice netcat](#nice_netcat)
-
+5. [Static ain't always noise](#static_is_not_always_noise)
 
 
 
@@ -138,4 +138,32 @@ print(flag)
 ## flag
 ```
 picoCTF{g00d_k1tty!_n1c3_k1tty!_afd5fda4}
+```
+
+
+# <a name="static_is_not_always_noise"></a>Static ain't always noise
+Author :  Syreal
+
+### Description
+Can you look at the data in this binary: [static][static]? 
+This [BASH script][bash_script] might help!
+
+[static]: https://mercury.picoctf.net/static/0f6ea599582dcce7b4f1ba94e3617baf/static
+[bash_script]: https://mercury.picoctf.net/static/0f6ea599582dcce7b4f1ba94e3617baf/ltdis.sh
+
+### Hints
+(None)
+
+## Approach
+```bash
+strings -a -t x static | grep pico
+```
+
+## what i learned
+1. `objdump -Dj .text $1`
+2. `strings -a -t x $1`
+
+## flag
+```
+picoCTF{d15a5m_t34s3r_6f8c8200}
 ```
