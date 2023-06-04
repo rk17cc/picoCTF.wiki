@@ -6,6 +6,7 @@
 3. [Wave a flag](#wave_a_flag)
 4. [Nice netcat](#nice_netcat)
 5. [Static ain't always noise](#static_is_not_always_noise)
+6. [Tab. Tab. Attack](#tab_tab_attack)
 
 
 
@@ -166,4 +167,35 @@ strings -a -t x static | grep pico
 ## flag
 ```
 picoCTF{d15a5m_t34s3r_6f8c8200}
+```
+
+# <a name="tab_tab_attack"></a>Tab, Tab, Attack
+Author : Syreal
+
+### Description
+Using tabcomplete in the Terminal will add years to your life, esp. 
+when dealing with long rambling directory structures and filenames: 
+[Addadshashanammu.zip][Addadshashanammu.zip]
+
+[Addadshashanammu.zip]: https://mercury.picoctf.net/static/9689f2b453ad5daeb73ca7534e4d1521/Addadshashanammu.zip
+
+### Hints
+1. After `unzip`ing, this problem can be solved with 11 button-presses...(mostly Tab)...
+
+## Approach
+```bash
+unzip Addadshashanammu
+find Addadshashanammu/ -type f -exec strings -a -t x {} \; | grep pico
+```
+
+## what i learned
+1. unzipping contents
+2. find command
+3. strings command
+4. file command
+5. grep command
+
+## flag
+```
+picoCTF{l3v3l_up!_t4k3_4_r35t!_2bcfb2ab}
 ```
